@@ -1,0 +1,171 @@
+@font-face{font-family:Gabarito;src:url(schriften/Gabarito-Bold.ttf);font-weight:700;font-display:swap}
+@font-face{font-family:Inter;src:url(schriften/Inter-Regular.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(schriften/Inter-SemiBold.ttf);font-weight:600;font-display:swap}
+:root{--tinte:#14194A;--creme:#FEF4EC;--blau:#2B50E5;--rosa:#F6B5DB;--rand:clamp(20px,5vw,80px);color-scheme:light}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 18px/1.55 Inter,system-ui,sans-serif;color:var(--tinte);background:var(--creme);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Gabarito,sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(34px,4vw,58px)}
+p{text-wrap:pretty}
+a{color:inherit;text-underline-offset:.2em}
+a:focus-visible{outline:3px solid var(--blau);outline-offset:4px;border-radius:8px}
+img,canvas{display:block}
+ul,ol{list-style:none;padding:0}
+.sprung{position:absolute;left:-999px;z-index:9;background:#fff;padding:12px 18px}
+.sprung:focus{left:12px;top:12px}
+.store{display:inline-block}
+.store img{width:180px;height:auto}
+.bald{display:inline-block;padding:14px 24px;border:2px solid var(--tinte);border-radius:99px;font-size:18px;font-weight:600;line-height:1.3}
+
+/* Bühne: Kreis in der Mitte, Sätze daneben, Blumen dahinter */
+.kopf{position:relative;z-index:3;display:flex;align-items:center;gap:32px;padding:22px var(--rand)}
+.logo svg{display:block;width:92px;fill:none;stroke:var(--tinte);stroke-width:18;stroke-linecap:round}
+.logo circle{fill:var(--tinte);stroke:none}
+.kopf ul{display:flex;gap:28px;margin-left:auto;font-size:16px;font-weight:600}
+.kopf li a{text-decoration:none;padding:12px 0}
+.kopf li a:hover{text-decoration:underline}
+.knopf{background:var(--tinte);color:var(--creme);text-decoration:none;font-weight:600;font-size:16px;padding:11px 20px;border-radius:99px;white-space:nowrap}
+.knopf:hover{background:var(--blau)}
+.weg{position:relative;background:var(--rosa)}
+.buehne{position:relative;overflow:hidden}
+.scheibe{position:relative;margin:20px auto;width:min(76vw,420px);background:#fff;border-radius:50%;box-shadow:0 18px 60px #14194a24}
+.scheibe svg{display:block}
+.scheibe text{text-anchor:middle;font:400 13px Inter;fill:#4A5080}
+.scheibe .fett{font-weight:600;letter-spacing:.06em}
+.scheibe .gross{font:700 56px Gabarito;fill:var(--tinte)}
+h1{font-size:clamp(46px,5.8vw,92px);line-height:.98}
+.saetze li{padding:24px var(--rand)}
+.saetze span{display:block;font-weight:600;margin-bottom:14px}
+.saetze p,.saetze h2{font:700 clamp(36px,4.6vw,70px)/1.06 Gabarito;letter-spacing:-.01em;text-wrap:balance}
+.saetze .start-text p{font:400 clamp(17px,1.5vw,21px)/1.55 Inter,sans-serif;letter-spacing:0;max-width:28em;margin:24px 0 30px;text-wrap:pretty}
+.weiter{display:none;position:absolute;z-index:3;left:var(--rand);bottom:28px;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:99px;background:#ffffffb3;font-size:16px;font-weight:600;text-decoration:none}
+.weiter:hover{background:#fff}
+.js .weiter{display:flex}
+.weg canvas{display:none}
+.js .weg{height:520vh}
+.js .buehne{position:sticky;top:0;height:100vh;height:100svh}
+.js .weg canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
+.js .scheibe{position:absolute;margin:0;left:73%;top:54%;translate:-50% -50%;width:min(40vw,64svh)}
+.js .saetze li{position:absolute;z-index:2;left:var(--rand);top:52%;width:min(40vw,640px);padding:0;translate:0 -50%}
+.js .saetze li:not(:first-child){opacity:0}
+
+/* Ausschnitte aus der App */
+.app{--seite:max(var(--rand),calc(50vw - 620px));background:#E6ECFA;padding:clamp(80px,9vw,130px) 0}
+.app-kopf{display:flex;align-items:end;justify-content:space-between;gap:24px;padding:0 var(--seite)}
+.app h2{font-size:clamp(38px,5vw,72px)}
+.pfeile{display:flex;gap:10px}
+.pfeile button{width:52px;height:52px;padding:14px;border:0;border-radius:50%;background:var(--tinte);color:var(--creme);cursor:pointer}
+.pfeile button:hover{background:var(--blau)}
+.pfeile button:disabled{opacity:.3;cursor:default}
+.pfeile svg{display:block;fill:none;stroke:currentColor;stroke-width:2.500;stroke-linecap:round;stroke-linejoin:round}
+.karussell{display:flex;gap:20px;margin-top:44px;padding:4px var(--seite);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--seite);scrollbar-width:none}
+.karussell::-webkit-scrollbar{display:none}
+.karussell>li{flex:0 0 min(360px,80vw);display:flex;flex-direction:column;background:var(--rosa);border-radius:32px;padding:30px 16px 16px;scroll-snap-align:start}
+.karussell>li:nth-child(4n+2){background:#8FA8F0}
+.karussell>li:nth-child(4n+3){background:#A8D8A0}
+.karussell>li:nth-child(4n){background:#F8C150}
+.karussell h3{font-size:27px;padding:0 10px}
+.karussell>li>p{margin:10px 0 18px;padding:0 10px;font-size:17px;line-height:1.45;min-height:4.35em}
+/* Kacheln: Ausschnitte aus Olu, nachgezeichnet */
+.kachel{position:relative;flex:1;min-height:292px;padding:20px;background:#fff;border-radius:22px;overflow:hidden;font-size:16px;line-height:1.35}
+.kachel>div{height:100%;display:flex;flex-direction:column;justify-content:center}
+.kachel i{font-style:normal}
+.kachel b{font-weight:600}
+.kachel svg{display:block}
+.strich{width:22px;fill:none;stroke:var(--tinte);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.feld{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:var(--rosa)}
+.zeile{display:flex;align-items:center;gap:12px;font-size:18px;line-height:1.25}
+.form{width:142px;margin:0 auto}
+.mitte{text-align:center;font:700 26px/1 Gabarito!important;margin:8px 0 18px}
+.wahl{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.wahl i{display:grid;place-items:center;height:50px;border-radius:15px;background:var(--creme)}
+.wahl svg{width:27px}
+.wahl .an{background:var(--tinte)}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+.chips i{padding:11px 17px;border-radius:99px;background:var(--creme);font-weight:600}
+.chips .an{background:var(--blau);color:#fff}
+.temperatur{background:var(--tinte);color:var(--creme)}
+.temperatur>div{justify-content:flex-start}
+.kachel .wert{font:700 40px/1.1 Gabarito}
+.unten{position:absolute;left:0;bottom:0;width:100%;height:158px}
+.kachel em{position:absolute;width:20px;height:20px;border-radius:50%;background:#fff;border:6px solid var(--tinte);translate:-50% 50%}
+.temperatur em{bottom:114.700px;background:var(--rosa);border-color:var(--creme);border-width:4px}
+.monat{display:grid;grid-template-columns:repeat(7,1fr);gap:5px 3px;text-align:center;font-size:15px;font-weight:600;justify-items:center}
+.monat b{font-size:13px;color:#4A5080}
+.monat i{display:grid;place-items:center;width:35px;height:35px;border-radius:50%}
+.monat .p{background:var(--rosa)}
+.monat .ov,.monat .es{background:#D8EDD4}
+.monat .es{box-shadow:inset 0 0 0 3px var(--blau)}
+.monat .heute{background:var(--blau);color:#fff}
+.verlauf .huegel{position:absolute;left:0;bottom:82px;width:100%;height:210px}
+.verlauf .figur{position:absolute;translate:-50% 0;animation:drehen 40s linear infinite}
+@keyframes drehen{to{rotate:360deg}}
+.phasenband{position:absolute;left:18px;right:18px;bottom:72px;display:flex;gap:4px}
+.phasenband i{height:9px;border-radius:9px}
+.wann{position:absolute;left:18px;right:18px;bottom:58px;font-size:13px;color:#4A5080}
+.wann span{position:absolute;top:0;left:0;white-space:nowrap}
+.wann span:nth-child(2){left:54.500%;translate:-50% 0;text-align:center}
+.wann span:last-child{left:auto;right:0;text-align:right}
+.wann b{display:block;font-size:15px;color:var(--tinte)}
+.schalter{display:flex;align-items:center;gap:12px;padding:20px 0}
+.schalter+.schalter{border-top:1px solid #14194a1f}
+.schalter b{flex:1;font-size:17px}
+.schalter u{position:relative;flex:none;width:52px;height:31px;border-radius:99px;background:#DDD6E2}
+.schalter u:after{content:"";position:absolute;left:3px;top:3px;width:25px;height:25px;border-radius:50%;background:#fff}
+.schalter .an{background:var(--blau)}
+.schalter .an:after{left:24px}
+.tipps ul{display:grid;gap:12px;margin-top:20px}
+.tipps li{position:relative;padding-left:22px}
+.tipps li:before{content:"";position:absolute;left:0;top:.42em;width:10px;height:10px;border-radius:50%;background:var(--rosa)}
+button:focus-visible,.karussell:focus-visible{outline:3px solid var(--tinte);outline-offset:4px}
+.blau{background:#8FA8F0}.gruen{background:#A8D8A0}.gelb{background:#F8C150}
+.telefon{width:min(300px,78%);border:9px solid var(--tinte);border-radius:46px;overflow:hidden;background:var(--creme)}
+.telefon img{width:100%;height:auto}
+
+.anpassen{display:grid;grid-template-columns:auto minmax(0,27em);gap:clamp(40px,7vw,96px);justify-content:center;align-items:center;padding:clamp(64px,7vw,96px) var(--rand)}
+.anpassen .ganz{width:244px;border-width:7px;border-radius:38px}
+.anpassen h3{font-size:23px;margin:24px 0 4px}
+
+/* Daten */
+.daten{position:relative;background:var(--tinte);color:var(--creme);--innen:max(var(--rand),calc(50vw - 500px));min-height:540px;overflow:hidden;display:flex;align-items:center;padding:64px var(--innen)}
+.daten>div{position:relative;z-index:1;width:min(44vw,500px)}
+.daten h2{font-size:clamp(40px,4.8vw,66px)}
+.daten .kurz{font-size:clamp(21px,2vw,27px);font-weight:600;margin:28px 0}
+.daten p{color:#E3E8FB}
+.daten .knopf{display:inline-block;background:var(--creme);color:var(--tinte)}
+.daten .knopf:hover{background:var(--rosa)}
+.daten .knopf:focus-visible{outline-color:var(--creme);border-radius:99px}
+.daten canvas{position:absolute;right:0;bottom:0;width:min(52vw,1040px);height:100%}
+
+.laden{text-align:center;padding:clamp(90px,12vw,160px) var(--rand);background:var(--rosa)}
+.laden h2{font-size:clamp(42px,6vw,88px)}
+.laden p{margin:22px auto 34px;max-width:32em}
+.fuss{padding:64px var(--rand) 56px;font-size:15px;display:grid;gap:20px;justify-items:center;text-align:center}
+.fuss p{max-width:44em;color:#4A5080}
+.fuss .logo svg{width:72px}
+.fuss ul{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 32px;font-weight:600;font-size:16px;order:-1;margin-bottom:8px}
+.fuss ul a{text-decoration:none}
+.fuss ul a:hover{text-decoration:underline}
+.fuss .insta{display:inline-flex;align-items:center;gap:7px}
+.fuss .insta svg{fill:none;stroke:currentColor;stroke-width:2}
+.fuss .logo{order:-2}
+
+@media (max-width:900px){
+  .kopf ul{display:none}
+  .knopf{margin-left:auto}
+  .js .scheibe{left:50%;top:75%;width:min(76vw,34svh)}
+  .js .saetze li{right:var(--rand);width:auto;top:clamp(84px,12svh,120px);translate:0 0;text-align:center}
+  .saetze .start-text p{margin:14px auto 18px}
+  .start-text .store img{margin:auto}
+  .weiter{left:50%;translate:-50% 0;bottom:max(6px,1.2svh)}
+  .karussell>li>p{min-height:5.8em}
+  .wann b{font-size:13px}
+  .karussell .wann span:nth-child(2){left:49%}
+  .anpassen{grid-template-columns:1fr;justify-items:center}
+  .anpassen>div:last-child{order:-1}
+  .daten{display:block;text-align:center;padding:64px var(--rand) min(90vw,490px);min-height:0}
+  .daten>div{width:auto}
+  .daten canvas{right:0;width:100%;height:min(86vw,460px)}
+}
+@media (prefers-reduced-motion:reduce){.verlauf .figur{animation:none}html{scroll-behavior:auto}}
