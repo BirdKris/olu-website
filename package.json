@@ -10,11 +10,13 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro check && astro build",
-    "preview": "astro preview",
+    "preview": "node dist/server/entry.mjs",
+    "start": "node dist/server/entry.mjs",
     "check": "astro check",
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/node": "^11.2.2",
     "astro": "^7.5.3"
   },
   "devDependencies": {

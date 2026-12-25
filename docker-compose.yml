@@ -18,14 +18,14 @@ services:
       # olucycle.app → this container. Caddy gets the TLS certificate itself.
       - caddy_0=olucycle.app
       - caddy_0.encode=zstd gzip
-      - caddy_0.reverse_proxy={{upstreams 8080}}
+      - caddy_0.reverse_proxy={{upstreams 4321}}
       # www.olucycle.app → https://olucycle.app
       - caddy_1=www.olucycle.app
       - caddy_1.redir=https://olucycle.app{uri} permanent
       - caddy_ingress_network=${CADDY_NETWORK:-caddy}
       # Watchtower runs with --label-enable and only updates containers with this label.
       - com.centurylinklabs.watchtower.enable=true
-    # The server writes only temporary files.
+    # The server writes nothing to disk.
     read_only: true
     tmpfs:
       - /tmp
