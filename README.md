@@ -1,6 +1,6 @@
 # olucycle.app
 
-Website der iPhone-App Olu, gebaut mit [Astro 7](https://astro.build). Astro erzeugt fertige HTML-Seiten, die im Docker-Container ein nginx ausliefert.
+Website der iPhone-App Olu, gebaut mit [Astro 7](https://astro.build). Astro erzeugt fertige HTML-Seiten, die im Docker-Container ein kleiner Node-Server (`@astrojs/node`) auf Port 4321 ausliefert.
 
 ## Lokal starten
 
