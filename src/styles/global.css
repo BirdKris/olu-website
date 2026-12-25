@@ -1,6 +1,6 @@
-@font-face{font-family:Gabarito;src:url(schriften/Gabarito-Bold.ttf);font-weight:700;font-display:swap}
-@font-face{font-family:Inter;src:url(schriften/Inter-Regular.ttf);font-weight:400;font-display:swap}
-@font-face{font-family:Inter;src:url(schriften/Inter-SemiBold.ttf);font-weight:600;font-display:swap}
+@font-face{font-family:Gabarito;src:url(/schriften/Gabarito-Bold.ttf);font-weight:700;font-display:swap}
+@font-face{font-family:Inter;src:url(/schriften/Inter-Regular.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(/schriften/Inter-SemiBold.ttf);font-weight:600;font-display:swap}
 :root{--tinte:#14194A;--creme:#FEF4EC;--blau:#2B50E5;--rosa:#F6B5DB;--rand:clamp(20px,5vw,80px);color-scheme:light}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}

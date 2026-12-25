@@ -1,3 +1,5 @@
+import './blumen.js';
+
 // Zeichnet die Pflanzen wie in der App: Jeder Teil wächst und schwingt für sich.
 const { pflanzen, blueten } = window.BLUMEN;
 for (const p of [...pflanzen, ...blueten])

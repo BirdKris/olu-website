@@ -1,22 +1,30 @@
 # olucycle.app
 
-Website der iPhone-App Olu: reines HTML, CSS und JavaScript, ohne Build-Schritt.
+Website der iPhone-App Olu, gebaut mit [Astro 7](https://astro.build). Astro erzeugt fertige HTML-Seiten, die im Docker-Container ein nginx ausliefert.
 
-- `index.html`: Startseite
-- `datenschutz.html`: Datenschutzerklärung der App
-- `bilder/`, `schriften/`: Bilder und Schriften
+## Lokal starten
 
-## Lokal ansehen
+Braucht Node 26 (siehe `.nvmrc`).
 
 ```sh
-python3 -m http.server 8000   # http://127.0.0.1:8000
+npm ci
+npm run dev       # http://127.0.0.1:4321, lädt bei Änderungen neu
+npm run build     # prüft den Code und baut die Seite nach dist/
+npm run preview   # zeigt die gebaute Seite
 ```
+
+## Aufbau
+
+- `src/pages/`: eine Datei pro Seite (`index.astro`, `datenschutz.astro`)
+- `src/layouts/BaseLayout.astro`: gemeinsamer Seitenrahmen mit Meta-Angaben
+- `src/components/`: wiederverwendete Teile, z. B. das Logo
+- `src/styles/global.css`: alle Styles
+- `src/scripts/`: Blumen, Zykluskreis und Karussell
+- `public/`: Bilder und Schriften, werden unverändert übernommen
 
 ## Veröffentlichen
 
-Jeder Push auf `main` baut das Docker-Image `ghcr.io/birdkris/olu-website:latest`. Watchtower installiert es danach automatisch auf dem Server.
-
-Neue Dateien im Hauptordner müssen im `Dockerfile` ergänzt werden, sonst fehlen sie online.
+Jeder Push auf `main` baut und testet das Docker-Image und lädt es als `ghcr.io/birdkris/olu-website:latest` hoch. Watchtower installiert es danach automatisch auf dem Server. Bei einem Pull Request wird nur gebaut und getestet.
 
 ## Server einrichten (einmalig)
 

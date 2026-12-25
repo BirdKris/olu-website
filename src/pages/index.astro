@@ -1,48 +1,31 @@
-<!DOCTYPE html>
-<html lang="de">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Olu: Verstehe deinen Zyklus</title>
+---
+// Sobald Olu im App Store ist (#APP-STORE-LINK durch den echten Link ersetzen):
+//   1. Beide <strong class="bald">…</strong> ersetzen durch:
+//      <a class="store" href="#APP-STORE-LINK"><img src="/bilder/app-store.svg" width="180" height="60" alt="Laden im App Store"></a>
+//   2. Im Hauptmenü nach </ul> einfügen: <a class="knopf" href="#APP-STORE-LINK">Olu laden</a>
+//   3. Unter „Olu ist kostenlos“: „Bald für iPhones“ wieder zu „Für iPhones“ ändern.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Logo from '../components/Logo.astro';
+---
+<BaseLayout
+  title="Olu: Verstehe deinen Zyklus"
+  description="Olu zeigt dir, in welcher Phase deines Zyklus du gerade bist. Kostenlos fürs iPhone, ohne Konto und ohne Werbung."
+  path="/"
+>
+<Fragment slot="head">
 <meta name="claude:search" content="Landingpage für die iPhone-App Olu. Im Mittelpunkt steht der Zykluskreis: Ein Punkt wandert durch die 28 Tage, beim Scrollen wechseln Satz, Farbe und die blassen Blumen dahinter sanft durch die fünf Phasen. Danach folgen ein Karussell mit Ausschnitten aus der App, vom Eintragen bis zum Teilen mit der Partnerperson, und der Datenschutz.">
-<meta name="description" content="Olu zeigt dir, in welcher Phase deines Zyklus du gerade bist. Kostenlos fürs iPhone, ohne Konto und ohne Werbung.">
-<link rel="canonical" href="https://olucycle.app/">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="de_DE">
-<meta property="og:site_name" content="Olu">
-<meta property="og:url" content="https://olucycle.app/">
-<meta property="og:title" content="Olu: Verstehe deinen Zyklus">
-<meta property="og:description" content="Olu zeigt dir, in welcher Phase deines Zyklus du gerade bist. Kostenlos fürs iPhone, ohne Konto und ohne Werbung.">
-<meta property="og:image" content="https://olucycle.app/bilder/vorschau.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Olu: Verstehe deinen Zyklus, daneben der Zykluskreis aus der App">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#F6B5DB">
-<link rel="icon" href="favicon.ico" sizes="32x32">
-<link rel="icon" href="bilder/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="bilder/apple-touch-icon.png">
-<link rel="preload" href="schriften/Gabarito-Bold.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css">
-<script>document.documentElement.classList.add('js')</script>
-<script src="blumen.js" defer></script>
-<script src="seite.js" defer></script>
-</head>
-<body>
+<link rel="preload" href="/schriften/Gabarito-Bold.ttf" as="font" type="font/ttf" crossorigin>
+<script is:inline>document.documentElement.classList.add('js')</script>
+</Fragment>
 <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
 
-<!-- Sobald Olu im App Store ist (#APP-STORE-LINK durch den echten Link ersetzen):
-     1. Beide <strong class="bald">…</strong> ersetzen durch:
-        <a class="store" href="#APP-STORE-LINK"><img src="bilder/app-store.svg" width="180" height="60" alt="Laden im App Store"></a>
-     2. Im Hauptmenü nach </ul> einfügen: <a class="knopf" href="#APP-STORE-LINK">Olu laden</a>
-     3. Unter „Olu ist kostenlos“: „Bald für iPhones“ wieder zu „Für iPhones“ ändern. -->
 
 <header class="weg">
   <div class="buehne">
   <canvas data-blume="phasen" aria-hidden="true"></canvas>
   <nav class="kopf" aria-label="Hauptmenü">
     <a href="#" class="logo" aria-label="Olu, zum Seitenanfang">
-      <svg viewBox="9 9 200 82" aria-hidden="true"><path d="M81.88 47.21A32 32 0 1 1 52.79 18.12"/><circle cx="74.04" cy="25.96" r="11"/><path d="M112 18V67A15 15 0 0 0 127 82M156 18V60A22 22 0 0 0 200 60V18"/></svg>
+      <Logo />
     </a>
     <ul>
       <li><a href="#app">Die App</a></li>
@@ -131,7 +114,7 @@
   </section>
 
   <section class="anpassen">
-    <div class="telefon ganz"><img src="bilder/heute.jpg" width="782" height="1700" loading="lazy" alt="Übersicht für heute mit Zykluskreis und Energieverlauf"></div>
+    <div class="telefon ganz"><img src="/bilder/heute.jpg" width="782" height="1700" loading="lazy" alt="Übersicht für heute mit Zykluskreis und Energieverlauf"></div>
     <div>
       <h2>Passt sich dir an</h2>
       <h3>In den Wechseljahren</h3>
@@ -148,7 +131,7 @@
     <div>
       <h2>Dein Zyklus gehört dir</h2>
       <p class="kurz">Kein Konto notwendig.<br>Keine Werbung.<br>Deine Daten, auf deinem iPhone.</p>
-      <a class="knopf" href="datenschutz.html">Zur Datenschutzerklärung</a>
+      <a class="knopf" href="/datenschutz.html">Zur Datenschutzerklärung</a>
     </div>
   </section>
 
@@ -160,14 +143,17 @@
 </main>
 
 <footer class="fuss">
-  <a href="#" class="logo" aria-label="Olu, zum Seitenanfang"><svg viewBox="9 9 200 82" aria-hidden="true"><path d="M81.88 47.21A32 32 0 1 1 52.79 18.12"/><circle cx="74.04" cy="25.96" r="11"/><path d="M112 18V67A15 15 0 0 0 127 82M156 18V60A22 22 0 0 0 200 60V18"/></svg></a>
+  <a href="#" class="logo" aria-label="Olu, zum Seitenanfang"><Logo /></a>
   <p>Olu ersetzt keinen ärztlichen Rat. Die Vorhersagen sind Schätzungen und eignen sich nicht zur Verhütung.</p>
   <ul>
     <li><a class="insta" href="https://www.instagram.com/olu.cycle"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.300" cy="6.700" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a></li>
-    <li><a href="datenschutz.html">Datenschutz</a></li>
+    <li><a href="/datenschutz.html">Datenschutz</a></li>
     <li><a href="https://www.kristinavogel.com/impressum">Impressum</a></li>
   </ul>
   <p>Olu ist eine App von <a href="https://www.kristinavogel.com">Kristina Vogel</a>. Apple, das Apple-Logo, iPhone und App Store sind Marken der Apple Inc.</p>
 </footer>
-</body>
-</html>
+</BaseLayout>
+
+<script>
+  import '../scripts/seite.js';
+</script>

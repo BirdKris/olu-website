@@ -33,17 +33,23 @@ jobs:
           context: .
           load: true
           tags: olu-website:test
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
 
       - name: Test it with the same restrictions as on the server
         run: |
           docker run -d --name test --read-only --tmpfs /tmp --security-opt no-new-privileges:true -p 8080:8080 olu-website:test
           for i in $(seq 1 20); do curl -fs -o /dev/null http://127.0.0.1:8080/ && break; sleep 0.5; done
-          files=$(cat index.html datenschutz.html | grep -oE '(href|src)="[^"#:]+"' | cut -d'"' -f2 | sort -u)
-          fonts=$(grep -oE 'schriften/[A-Za-z-]+\.ttf' style.css)
-          for path in "" $files $fonts; do
-            curl -fsS -o /dev/null -w "%{http_code} %{content_type} /$path\n" "http://127.0.0.1:8080/$path" || { docker logs test; exit 1; }
+          docker cp test:/usr/share/nginx/html dist
+          test -f dist/index.html && test -f dist/datenschutz.html
+          # Every built file, and every file that the pages and styles refer to
+          files=$(cd dist && find . -type f | cut -c2-)
+          links=$(cat dist/*.html | grep -oE '(href|src)="/[^"#]*"' | cut -d'"' -f2)
+          fonts=$(cat dist/_astro/*.css | grep -oE '/schriften/[A-Za-z-]+\.ttf')
+          for path in $(printf '%s\n' $files $links $fonts | sort -u); do
+            curl -fsS -o /dev/null -w "%{http_code} %{content_type} $path\n" "http://127.0.0.1:8080$path" || { docker logs test; exit 1; }
           done
-          curl -s http://127.0.0.1:8080/ | cmp - index.html
+          curl -s http://127.0.0.1:8080/ | cmp - dist/index.html
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/gibt-es-nicht)" = 404
 
       - name: Log in to ghcr.io
@@ -61,5 +67,6 @@ jobs:
           context: .
           platforms: linux/amd64,linux/arm64
           push: true
+          cache-from: type=gha
           tags: ghcr.io/birdkris/olu-website:latest
           labels: org.opencontainers.image.source=https://github.com/${{ github.repository }}
