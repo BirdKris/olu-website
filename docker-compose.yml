@@ -1,0 +1,43 @@
+# Runs the website on the server next to the other sites. The server's caddy-docker-proxy reads
+# its configuration from the "caddy…" labels below, and Watchtower installs every new image.
+#
+#   1. Point olucycle.app and www.olucycle.app to the server.
+#   2. Put this file into a folder of its own on the server.
+#   3. docker compose up -d
+#
+# Needs the external Docker network "caddy" of the proxy.
+# If it has another name, put CADDY_NETWORK=<name> into a .env next to this file.
+services:
+  website:
+    image: ghcr.io/birdkris/olu-website:latest
+    container_name: olu-website
+    restart: unless-stopped
+    networks:
+      - caddy
+    labels:
+      # olucycle.app → this container. Caddy gets the TLS certificate itself.
+      - caddy_0=olucycle.app
+      - caddy_0.encode=zstd gzip
+      - caddy_0.reverse_proxy={{upstreams 8080}}
+      # www.olucycle.app → https://olucycle.app
+      - caddy_1=www.olucycle.app
+      - caddy_1.redir=https://olucycle.app{uri} permanent
+      - caddy_ingress_network=${CADDY_NETWORK:-caddy}
+      # Watchtower runs with --label-enable and only updates containers with this label.
+      - com.centurylinklabs.watchtower.enable=true
+    # The server writes only temporary files.
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+networks:
+  caddy:
+    name: ${CADDY_NETWORK:-caddy}
+    external: true
