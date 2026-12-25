@@ -1,45 +1,20 @@
-<!DOCTYPE html>
-<html lang="de">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Olu: Datenschutzerklärung</title>
-<meta name="description" content="Wie die Zyklus-App Olu mit deinen Daten umgeht: kein Konto, keine Werbung, Einträge auf deinem iPhone.">
-<link rel="canonical" href="https://olucycle.app/datenschutz.html">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="de_DE">
-<meta property="og:site_name" content="Olu">
-<meta property="og:url" content="https://olucycle.app/datenschutz.html">
-<meta property="og:title" content="Olu: Datenschutzerklärung">
-<meta property="og:description" content="Wie die Zyklus-App Olu mit deinen Daten umgeht: kein Konto, keine Werbung, Einträge auf deinem iPhone.">
-<meta property="og:image" content="https://olucycle.app/bilder/vorschau.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Olu: Verstehe deinen Zyklus, daneben der Zykluskreis aus der App">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#F6B5DB">
-<link rel="icon" href="favicon.ico" sizes="32x32">
-<link rel="icon" href="bilder/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="bilder/apple-touch-icon.png">
-<link rel="stylesheet" href="style.css">
-<style>
-.recht-kopf{background:var(--rosa)}
-.recht-kopf .zurueck{margin-left:auto;font-size:16px;font-weight:600;padding:12px 0}
-.recht-kopf h1,.recht{max-width:calc(40em + 2*var(--rand));margin:0 auto;padding:0 var(--rand)}
-.recht-kopf h1{font-size:clamp(38px,5vw,68px);padding-top:clamp(32px,5vw,64px);padding-bottom:clamp(40px,5vw,72px)}
-.recht{padding-top:16px;padding-bottom:64px}
-.recht h2{font-size:26px;margin:40px 0 10px}
-.recht p+p{margin-top:28px}
-</style>
-</head>
-<body>
+---
+// Die Adresse endet auf .html (build.format in astro.config.mjs) und soll so bleiben.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Logo from '../components/Logo.astro';
+---
+<BaseLayout
+  title="Olu: Datenschutzerklärung"
+  description="Wie die Zyklus-App Olu mit deinen Daten umgeht: kein Konto, keine Werbung, Einträge auf deinem iPhone."
+  path="/datenschutz.html"
+>
 <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
 <header class="recht-kopf">
   <nav class="kopf" aria-label="Hauptmenü">
-    <a href="index.html" class="logo" aria-label="Olu, zur Startseite">
-      <svg viewBox="9 9 200 82" aria-hidden="true"><path d="M81.88 47.21A32 32 0 1 1 52.79 18.12"/><circle cx="74.04" cy="25.96" r="11"/><path d="M112 18V67A15 15 0 0 0 127 82M156 18V60A22 22 0 0 0 200 60V18"/></svg>
+    <a href="/" class="logo" aria-label="Olu, zur Startseite">
+      <Logo />
     </a>
-    <a class="zurueck" href="index.html">Zur Startseite</a>
+    <a class="zurueck" href="/">Zur Startseite</a>
   </nav>
   <h1>Datenschutz&shy;erklärung für die App Olu</h1>
 </header>
@@ -68,10 +43,19 @@
 </main>
 <footer class="fuss">
   <ul>
-    <li><a href="index.html">Startseite</a></li>
+    <li><a href="/">Startseite</a></li>
     <li><a href="https://www.instagram.com/olu.cycle">Instagram</a></li>
     <li><a href="https://www.kristinavogel.com/impressum">Impressum</a></li>
   </ul>
 </footer>
-</body>
-</html>
+</BaseLayout>
+
+<style is:global>
+.recht-kopf{background:var(--rosa)}
+.recht-kopf .zurueck{margin-left:auto;font-size:16px;font-weight:600;padding:12px 0}
+.recht-kopf h1,.recht{max-width:calc(40em + 2*var(--rand));margin:0 auto;padding:0 var(--rand)}
+.recht-kopf h1{font-size:clamp(38px,5vw,68px);padding-top:clamp(32px,5vw,64px);padding-bottom:clamp(40px,5vw,72px)}
+.recht{padding-top:16px;padding-bottom:64px}
+.recht h2{font-size:26px;margin:40px 0 10px}
+.recht p+p{margin-top:28px}
+</style>
